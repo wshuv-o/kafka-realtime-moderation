@@ -1,0 +1,57 @@
+name: ci
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - run: go vet ./...
+      - name: Unit and integration tests on kfake, with the race detector
+        run: go test -race -count=1 -timeout 15m -v ./... 2>&1 | tee test.log; test ${PIPESTATUS[0]} -eq 0
+      - name: Test summary
+        if: always()
+        run: grep -E '^(--- |ok |FAIL)' test.log >> "$GITHUB_STEP_SUMMARY" || true
+      # Blocking: a reachable known vulnerability fails the build.
+      - name: Known vulnerabilities
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.7.0 ./...
+
+  # The same integration tests, against a real broker instead of kfake.
+  # Redpanda runs via `docker run` rather than a `services:` block, because
+  # service containers can't take a command, and Redpanda needs flags to
+  # advertise an address the runner can reach.
+  real-broker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Start Redpanda
+        run: |
+          docker run -d --name redpanda -p 9092:9092 docker.redpanda.com/redpandadata/redpanda:v25.3.18 \
+            redpanda start --mode dev-container --smp 1 \
+            --kafka-addr PLAINTEXT://0.0.0.0:9092 --advertise-kafka-addr PLAINTEXT://127.0.0.1:9092
+          for i in $(seq 1 60); do
+            docker exec redpanda rpk cluster health 2>/dev/null | grep -Eq 'Healthy:\s+true' && break
+            sleep 1
+          done
+          docker exec redpanda rpk cluster health
+      - name: Integration tests against Redpanda
+        env:
+          KAFKA_BROKERS: 127.0.0.1:9092
+        run: go test -count=1 -timeout 15m -v ./internal/pipeline/ 2>&1 | tee test.log; test ${PIPESTATUS[0]} -eq 0
+      - name: Test summary
+        if: always()
+        run: grep -E '^(--- |ok |FAIL)' test.log >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Redpanda logs on failure
+        if: failure()
+        run: docker logs redpanda | tail -200
