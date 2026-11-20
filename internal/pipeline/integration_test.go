@@ -14,7 +14,7 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus/testutil"
 	"github.com/twmb/franz-go/pkg/kgo"
-	"github.com/wshuv-o/stream-safety/internal/classify"
+	"github.com/wshuv-o/kafka-realtime-moderation/internal/classify"
 )
 
 // crashThenRestart runs instance A until it "crashes" two thirds of the way

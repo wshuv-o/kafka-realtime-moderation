@@ -5,7 +5,7 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/wshuv-o/stream-safety/internal/retry"
+	"github.com/wshuv-o/kafka-realtime-moderation/internal/retry"
 )
 
 // Config for a pipeline instance. Zero values get the defaults in withDefaults.

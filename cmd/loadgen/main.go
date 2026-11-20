@@ -25,8 +25,8 @@ import (
 	"github.com/twmb/franz-go/pkg/kadm"
 	"github.com/twmb/franz-go/pkg/kfake"
 	"github.com/twmb/franz-go/pkg/kgo"
-	"github.com/wshuv-o/stream-safety/internal/classify"
-	"github.com/wshuv-o/stream-safety/internal/pipeline"
+	"github.com/wshuv-o/kafka-realtime-moderation/internal/classify"
+	"github.com/wshuv-o/kafka-realtime-moderation/internal/pipeline"
 )
 
 func main() {

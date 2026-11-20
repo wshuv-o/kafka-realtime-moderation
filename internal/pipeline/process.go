@@ -8,8 +8,8 @@ import (
 	"time"
 
 	"github.com/twmb/franz-go/pkg/kgo"
-	"github.com/wshuv-o/stream-safety/internal/classify"
-	"github.com/wshuv-o/stream-safety/internal/retry"
+	"github.com/wshuv-o/kafka-realtime-moderation/internal/classify"
+	"github.com/wshuv-o/kafka-realtime-moderation/internal/retry"
 )
 
 // Classifier is what the pipeline needs from the classification stage. The

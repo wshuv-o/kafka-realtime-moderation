@@ -1,4 +1,4 @@
-# stream-safety
+# kafka-realtime-moderation
 
 A real-time content-moderation pipeline in Go, on Kafka. It reads user text (chat messages, or prompts sent to a voice or AI product) from a topic, classifies each message, and writes a verdict for every one: `allow`, `flag` for human review, or `block`.
 

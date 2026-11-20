@@ -1,4 +1,4 @@
-module github.com/wshuv-o/stream-safety
+module github.com/wshuv-o/kafka-realtime-moderation
 
 go 1.27.3
 

@@ -19,8 +19,8 @@ import (
 	"time"
 
 	"github.com/twmb/franz-go/pkg/kfake"
-	"github.com/wshuv-o/stream-safety/internal/classify"
-	"github.com/wshuv-o/stream-safety/internal/pipeline"
+	"github.com/wshuv-o/kafka-realtime-moderation/internal/classify"
+	"github.com/wshuv-o/kafka-realtime-moderation/internal/pipeline"
 )
 
 func main() {
