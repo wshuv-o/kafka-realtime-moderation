@@ -122,7 +122,7 @@ Metrics on `:9090/metrics`:
 CI (`.github/workflows/ci.yml`):
 - gofmt and `go vet`;
 - every test with `-race` on kfake;
-- govulncheck, blocking (no reachable vulnerabilities on Go 1.27.3 after updating `klauspost/compress` to v1.20.2 and `x/net` to v0.62.0);
+- govulncheck, blocking (no reachable vulnerabilities on Go 1.27.4 after updating `klauspost/compress` to v1.20.2 and `x/net` to v0.62.0; Go 1.27.3 was moved to 1.27.4 for GO-2026-6859 in `net/http`);
 - a second job that starts Redpanda and runs the integration tests against it, so the kfake results are checked against a real broker.
 
 `secret-scan.yml` runs gitleaks over the whole history.
